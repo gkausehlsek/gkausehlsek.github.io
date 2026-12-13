@@ -9,15 +9,16 @@
 
 <style>
 :root {
-  --bg: #f7f8fa;
+  --bg: #f1f5f9;
   --surface: #ffffff;
-  --text: #202938;
-  --muted: #687385;
-  --blue: #3073d9;
-  --green: #19996f;
-  --purple: #8950cf;
-  --orange: #dc8528;
-  --border: #e0e5ec;
+  --surface-dark: #111e31;
+  --navy: #0d1728;
+  --text: #172337;
+  --muted: #64748b;
+  --blue: #2563eb;
+  --cyan: #0891b2;
+  --border: #dce4ee;
+  --light-blue: #eff6ff;
 }
 
 * {
@@ -26,13 +27,16 @@
   padding: 0;
 }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
 
 body {
   background: var(--bg);
   color: var(--text);
   font-family: Arial, "Malgun Gothic", sans-serif;
-  line-height: 1.7;
+  line-height: 1.75;
 }
 
 a {
@@ -41,86 +45,129 @@ a {
 }
 
 .container {
-  width: min(1180px, 92%);
+  width: min(1160px, 92%);
   margin: auto;
 }
 
+/* HEADER */
+
 header {
-  background: #fff;
-  border-bottom: 1px solid var(--border);
+  background: rgba(13, 23, 40, .96);
+  border-bottom: 1px solid #26364b;
   position: sticky;
   top: 0;
   z-index: 10;
+  backdrop-filter: blur(12px);
 }
 
 .header-inner {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 20px;
   padding: 17px 0;
 }
 
 .logo {
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 800;
-  color: var(--blue);
+  letter-spacing: 1px;
+  color: #f8fafc;
 }
 
 nav {
   display: flex;
-  gap: 22px;
+  gap: 23px;
   flex-wrap: wrap;
 }
 
 nav a {
-  font-size: 14px;
-  color: var(--muted);
+  font-size: 13px;
+  color: #a9b8cc;
+  transition: color .2s;
 }
 
-nav a:hover { color: var(--blue); }
+nav a:hover {
+  color: #38bdf8;
+}
+
+/* HERO */
 
 .hero {
-  padding: 75px 0 50px;
+  position: relative;
+  overflow: hidden;
+  margin-top: 32px;
+  padding: 85px 65px;
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 85% 15%, rgba(8,145,178,.23), transparent 38%),
+    linear-gradient(125deg, #0d1728 0%, #152943 60%, #102d49 100%);
+  color: white;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, .14);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border: 1px solid rgba(125,211,252,.13);
+  border-radius: 50%;
+  right: -90px;
+  bottom: -190px;
+  box-shadow: 0 0 0 35px rgba(125,211,252,.035),
+              0 0 0 70px rgba(125,211,252,.025);
 }
 
 .hero .tag {
-  color: var(--blue);
+  color: #67e8f9;
+  font-size: 12px;
   font-weight: bold;
-  font-size: 13px;
-  letter-spacing: 2px;
+  letter-spacing: 3px;
 }
 
 .hero h1 {
-  font-size: clamp(38px, 6vw, 65px);
+  font-size: clamp(40px, 7vw, 70px);
   line-height: 1.2;
-  margin: 12px 0;
+  letter-spacing: -2px;
+  margin: 18px 0;
 }
 
 .hero .subtitle {
-  color: var(--muted);
+  color: #c2d0e2;
   font-size: 17px;
 }
 
 .hero .period {
-  margin-top: 15px;
-  color: #858e9b;
-  font-size: 14px;
+  display: inline-block;
+  margin-top: 25px;
+  padding: 7px 14px;
+  border: 1px solid #38536f;
+  border-radius: 6px;
+  color: #dbeafe;
+  font-size: 13px;
 }
 
+/* SECTIONS */
+
 .section {
-  padding: 45px 0;
+  padding: 65px 0 10px;
 }
 
 .section-title {
-  font-size: 25px;
-  margin-bottom: 8px;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -.5px;
+  color: var(--text);
 }
 
 .section-desc {
   color: var(--muted);
-  margin-bottom: 25px;
+  margin: 8px 0 25px;
   font-size: 14px;
 }
+
+/* ROADMAP */
 
 .roadmap {
   display: grid;
@@ -129,74 +176,86 @@ nav a:hover { color: var(--blue); }
 }
 
 .phase {
-  padding: 18px 13px;
-  border-radius: 13px;
+  padding: 19px 13px;
+  border-radius: 11px;
   color: white;
-  min-height: 145px;
+  min-height: 155px;
+  background: #1e3a5f;
+  border: 1px solid rgba(255,255,255,.1);
+  box-shadow: 0 5px 15px rgba(15,23,42,.07);
 }
 
 .phase h3 {
-  font-size: 19px;
-  margin-bottom: 4px;
+  font-size: 17px;
+  margin-bottom: 5px;
 }
 
 .phase p {
   font-size: 12px;
-  opacity: .95;
+  color: #dbeafe;
 }
 
 .phase .weeks {
-  font-size: 12px;
-  margin-bottom: 10px;
+  font-size: 11px;
+  color: #7dd3fc;
+  margin-bottom: 12px;
+  font-weight: bold;
 }
 
 .phase.prep {
   grid-column: span 1;
-  background: #59616f;
+  background: #334155;
 }
 
 .phase.web {
   grid-column: span 3;
-  background: var(--blue);
+  background: #1d4ed8;
 }
 
 .phase.siem {
   grid-column: span 4;
-  background: var(--green);
+  background: #075985;
 }
 
 .phase.ml {
   grid-column: span 2;
-  background: var(--purple);
+  background: #334b75;
 }
 
 .phase.soar {
   grid-column: span 2;
-  background: var(--orange);
+  background: #155e75;
 }
 
 .phase.complete {
   grid-column: span 1;
-  background: #202633;
+  background: #172337;
 }
 
 .checkpoints {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+  gap: 12px;
   margin-top: 22px;
-  text-align: center;
 }
 
 .checkpoint {
-  font-size: 13px;
-  color: #d65d38;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 13px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
 }
 
 .checkpoint strong {
   display: block;
-  font-size: 17px;
+  color: var(--blue);
+  font-size: 14px;
 }
+
+/* CARDS */
 
 .grid {
   display: grid;
@@ -208,24 +267,35 @@ nav a:hover { color: var(--blue); }
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 22px;
+  padding: 24px;
+  box-shadow: 0 4px 15px rgba(15,23,42,.035);
+  transition: transform .2s, box-shadow .2s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(15,23,42,.08);
 }
 
 .card h3 {
-  font-size: 18px;
-  margin: 8px 0;
+  font-size: 17px;
+  margin: 9px 0;
+  color: #172b45;
 }
 
 .card p {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .card .number {
   color: var(--blue);
-  font-weight: bold;
-  font-size: 14px;
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 1px;
 }
+
+/* WORKFLOW */
 
 .weekly {
   display: grid;
@@ -234,64 +304,71 @@ nav a:hover { color: var(--blue); }
 }
 
 .step {
-  background: #fff;
+  background: white;
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 15px 12px;
-  min-height: 180px;
+  padding: 16px 12px;
+  min-height: 190px;
 }
 
 .step:nth-child(4),
 .step:nth-child(5),
 .step:nth-child(6) {
-  border: 2px solid #e75d38;
-  background: #fff8f5;
+  border-color: #60a5fa;
+  background: #f0f7ff;
 }
 
 .step .num {
   display: inline-grid;
   place-items: center;
-  background: var(--blue);
+  background: #1d4ed8;
   color: white;
-  width: 29px;
-  height: 29px;
-  border-radius: 50%;
-  margin-bottom: 10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: bold;
 }
 
 .step:nth-child(4) .num,
 .step:nth-child(5) .num,
 .step:nth-child(6) .num {
-  background: #e75d38;
+  background: #0891b2;
 }
 
 .step h3 {
-  font-size: 15px;
-  margin-bottom: 6px;
+  font-size: 14px;
+  margin-bottom: 7px;
 }
 
 .step p {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 11px;
 }
 
 .repeat-note {
   text-align: center;
-  color: #c65b39;
-  font-size: 14px;
-  margin-top: 15px;
+  color: #0369a1;
+  font-size: 13px;
+  margin-top: 18px;
 }
 
+/* SECURITY RULES */
+
 .rules {
-  background: #202938;
-  color: #fff;
+  background: linear-gradient(135deg, #101e32, #192c45);
+  color: white;
+  border: 1px solid #263c58;
   border-radius: 15px;
-  padding: 30px;
+  padding: 32px;
+  box-shadow: 0 10px 25px rgba(15,23,42,.08);
 }
 
 .rules h3 {
-  color: #7dd3fc;
-  margin-bottom: 15px;
+  color: #67e8f9;
+  margin-bottom: 16px;
+  font-size: 18px;
 }
 
 .rules ul {
@@ -300,19 +377,22 @@ nav a:hover { color: var(--blue); }
 
 .rules li {
   margin: 10px 0;
-  color: #e2e8f0;
-  font-size: 14px;
+  color: #d5e0ed;
+  font-size: 13px;
 }
 
 .warning {
-  background: #fff3e9;
-  border-left: 4px solid #e87535;
+  background: #fff;
+  border: 1px solid #f0c98c;
+  border-left: 4px solid #d97706;
   padding: 17px;
-  border-radius: 5px;
+  border-radius: 7px;
   margin-top: 18px;
-  color: #87401e;
-  font-size: 14px;
+  color: #854d0e;
+  font-size: 13px;
 }
+
+/* REPOSITORIES */
 
 .repository {
   display: grid;
@@ -322,36 +402,59 @@ nav a:hover { color: var(--blue); }
 
 .repo-card {
   background: white;
-  padding: 25px;
+  padding: 27px;
   border-radius: 12px;
   border: 1px solid var(--border);
+  box-shadow: 0 4px 15px rgba(15,23,42,.035);
 }
 
 .repo-card h3 {
-  margin-bottom: 10px;
+  margin: 10px 0;
+  font-size: 18px;
 }
 
 .repo-card p {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 13px;
+  margin-top: 7px;
 }
 
 .repo-label {
   color: var(--blue);
-  font-size: 12px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.repo-card a {
+  color: var(--blue);
   font-weight: bold;
 }
 
-footer {
-  text-align: center;
-  padding: 35px 0;
-  margin-top: 50px;
-  background: #202938;
-  color: #cbd5e1;
-  font-size: 13px;
+.repo-card a:hover {
+  color: var(--cyan);
+  text-decoration: underline;
 }
 
-@media(max-width: 850px) {
+/* FOOTER */
+
+footer {
+  text-align: center;
+  padding: 38px 15px;
+  margin-top: 75px;
+  background: var(--navy);
+  color: #a9b8cc;
+  font-size: 12px;
+  border-top: 1px solid #26364b;
+}
+
+footer p + p {
+  margin-top: 5px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1000px) {
   .roadmap {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -366,31 +469,58 @@ footer {
   }
 
   .weekly {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 
-@media(max-width: 550px) {
+@media(max-width: 750px) {
   .header-inner {
     align-items: flex-start;
     flex-direction: column;
     gap: 10px;
   }
 
-  nav { gap: 13px; }
+  nav {
+    gap: 14px;
+  }
 
+  .hero {
+    padding: 55px 28px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .weekly {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 550px) {
   .grid,
   .repository,
   .weekly,
-  .checkpoints {
+  .checkpoints,
+  .roadmap {
     grid-template-columns: 1fr;
   }
 
-  .hero { padding-top: 50px; }
+  .hero {
+    padding: 45px 22px;
+  }
+
+  .hero h1 {
+    letter-spacing: -1px;
+  }
+
+  .section {
+    padding-top: 48px;
+  }
+
+  .rules {
+    padding: 23px;
+  }
 }
 </style>
 </head>
@@ -399,7 +529,7 @@ footer {
 
 <header>
   <div class="container header-inner">
-    <div class="logo">BLUE TEAM QUEST</div>
+    <div class="logo">이루리 : SECURITY PORTFOLIO</div>
     <nav>
       <a href="#about">프로젝트</a>
       <a href="#roadmap">로드맵</a>
@@ -414,13 +544,10 @@ footer {
 
 <section class="hero" id="about">
   <p class="tag">AI · CYBER SECURITY · BLUE TEAM</p>
-
-  <h1>Blue Team Quest</h1>
-
+  <h1>BUILD. DETECT.<br>RESPOND.</h1>
   <p class="subtitle">
     AI 튜터와 함께 만드는 나만의 보안관제 시스템
   </p>
-
   <p class="period">
     2026.12.07(월) ~ 2027.03.05(금) · 총 13주
   </p>
@@ -433,7 +560,6 @@ footer {
   </p>
 
   <div class="roadmap">
-
     <div class="phase prep">
       <h3>준비</h3>
       <p class="weeks">1주</p>
@@ -469,24 +595,23 @@ footer {
       <p class="weeks">13주</p>
       <p>포트폴리오 공개</p>
     </div>
-
   </div>
 
   <div class="checkpoints">
     <div class="checkpoint">
-      <strong>◎ 1차 점검</strong>
+      <strong>01 · 1차 점검</strong>
       1/9(금)
     </div>
     <div class="checkpoint">
-      <strong>◎ 2차 점검</strong>
+      <strong>02 · 2차 점검</strong>
       1/30(금)
     </div>
     <div class="checkpoint">
-      <strong>◎ 3차 점검</strong>
+      <strong>03 · 3차 점검</strong>
       2/13(금)
     </div>
     <div class="checkpoint">
-      <strong>◎ 최종 점검</strong>
+      <strong>04 · 최종 점검</strong>
       3/5(금)
     </div>
   </div>
@@ -499,7 +624,6 @@ footer {
   </p>
 
   <div class="weekly">
-
     <div class="step">
       <span class="num">1</span>
       <h3>과제 확인</h3>
@@ -533,7 +657,7 @@ footer {
     <div class="step">
       <span class="num">6</span>
       <h3>문제 해결 로그</h3>
-      <p>AI가 틀린 지점, 원인, 해결 과정을 양식대로 기록합니다. 주 2건 이상.</p>
+      <p>AI가 틀린 지점, 원인, 해결 과정을 기록합니다. 주 2건 이상.</p>
     </div>
 
     <div class="step">
@@ -541,7 +665,6 @@ footer {
       <h3>올리기</h3>
       <p>코드는 GitHub 저장소에, 정리한 글은 포트폴리오에 올립니다.</p>
     </div>
-
   </div>
 
   <p class="repeat-note">
@@ -557,7 +680,6 @@ footer {
   </p>
 
   <div class="grid">
-
     <div class="card">
       <span class="number">PHASE 01 · WEEK 1</span>
       <h3>Lab Environment</h3>
@@ -593,7 +715,6 @@ footer {
       <h3>Final Portfolio</h3>
       <p>전체 구현 과정, 검증 결과, 문제 해결 사례를 정리하고 공개</p>
     </div>
-
   </div>
 </section>
 
@@ -605,7 +726,6 @@ footer {
 
   <div class="rules">
     <h3>반드시 지켜야 할 원칙</h3>
-
     <ul>
       <li>공격은 내 PC 안의 실습 랩에서만 진행합니다.</li>
       <li>다른 사람의 PC, 학교망, 외부 사이트는 절대 공격 대상으로 삼지 않습니다.</li>
@@ -633,7 +753,6 @@ footer {
   </p>
 
   <div class="repository">
-
     <div class="repo-card">
       <span class="repo-label">REPOSITORY 01 · PRIVATE</span>
       <h3>Blue Team Quest Code</h3>
@@ -643,7 +762,12 @@ footer {
       </p>
       <p><strong>Repository:</strong> blue-team-quest</p>
       <p><strong>Directory:</strong> logs/</p>
-      <p>상태: 저장소 생성 예정</p>
+      <p>상태: 저장소 생성 완료</p>
+      <p>
+        <a href="https://github.com/gkausehlsek/blue-team-quest">
+          코드 저장소 보기 →
+        </a>
+      </p>
     </div>
 
     <div class="repo-card">
@@ -660,8 +784,12 @@ footer {
           GitHub 프로필 보기 →
         </a>
       </p>
+      <p>
+        <a href="https://gkausehlsek.github.io">
+          포트폴리오 웹사이트 보기 →
+        </a>
+      </p>
     </div>
-
   </div>
 </section>
 
