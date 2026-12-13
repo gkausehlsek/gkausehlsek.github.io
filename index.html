@@ -1,0 +1,690 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AI와 함께 만드는 Blue Team Quest. 13주 동안 웹앱 공격, SIEM, ML 이상 탐지, SOAR를 직접 구축하는 보안 프로젝트.">
+<title>Blue Team Quest | Security Portfolio</title>
+
+<style>
+:root {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --text: #202938;
+  --muted: #687385;
+  --blue: #3073d9;
+  --green: #19996f;
+  --purple: #8950cf;
+  --orange: #dc8528;
+  --border: #e0e5ec;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, "Malgun Gothic", sans-serif;
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: min(1180px, 92%);
+  margin: auto;
+}
+
+header {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 17px 0;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--blue);
+}
+
+nav {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+nav a:hover { color: var(--blue); }
+
+.hero {
+  padding: 75px 0 50px;
+}
+
+.hero .tag {
+  color: var(--blue);
+  font-weight: bold;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 6vw, 65px);
+  line-height: 1.2;
+  margin: 12px 0;
+}
+
+.hero .subtitle {
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.hero .period {
+  margin-top: 15px;
+  color: #858e9b;
+  font-size: 14px;
+}
+
+.section {
+  padding: 45px 0;
+}
+
+.section-title {
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.section-desc {
+  color: var(--muted);
+  margin-bottom: 25px;
+  font-size: 14px;
+}
+
+.roadmap {
+  display: grid;
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.phase {
+  padding: 18px 13px;
+  border-radius: 13px;
+  color: white;
+  min-height: 145px;
+}
+
+.phase h3 {
+  font-size: 19px;
+  margin-bottom: 4px;
+}
+
+.phase p {
+  font-size: 12px;
+  opacity: .95;
+}
+
+.phase .weeks {
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.phase.prep {
+  grid-column: span 1;
+  background: #59616f;
+}
+
+.phase.web {
+  grid-column: span 3;
+  background: var(--blue);
+}
+
+.phase.siem {
+  grid-column: span 4;
+  background: var(--green);
+}
+
+.phase.ml {
+  grid-column: span 2;
+  background: var(--purple);
+}
+
+.phase.soar {
+  grid-column: span 2;
+  background: var(--orange);
+}
+
+.phase.complete {
+  grid-column: span 1;
+  background: #202633;
+}
+
+.checkpoints {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 22px;
+  text-align: center;
+}
+
+.checkpoint {
+  font-size: 13px;
+  color: #d65d38;
+}
+
+.checkpoint strong {
+  display: block;
+  font-size: 17px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px;
+}
+
+.card h3 {
+  font-size: 18px;
+  margin: 8px 0;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.card .number {
+  color: var(--blue);
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.weekly {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+}
+
+.step {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 15px 12px;
+  min-height: 180px;
+}
+
+.step:nth-child(4),
+.step:nth-child(5),
+.step:nth-child(6) {
+  border: 2px solid #e75d38;
+  background: #fff8f5;
+}
+
+.step .num {
+  display: inline-grid;
+  place-items: center;
+  background: var(--blue);
+  color: white;
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  margin-bottom: 10px;
+}
+
+.step:nth-child(4) .num,
+.step:nth-child(5) .num,
+.step:nth-child(6) .num {
+  background: #e75d38;
+}
+
+.step h3 {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.step p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.repeat-note {
+  text-align: center;
+  color: #c65b39;
+  font-size: 14px;
+  margin-top: 15px;
+}
+
+.rules {
+  background: #202938;
+  color: #fff;
+  border-radius: 15px;
+  padding: 30px;
+}
+
+.rules h3 {
+  color: #7dd3fc;
+  margin-bottom: 15px;
+}
+
+.rules ul {
+  padding-left: 20px;
+}
+
+.rules li {
+  margin: 10px 0;
+  color: #e2e8f0;
+  font-size: 14px;
+}
+
+.warning {
+  background: #fff3e9;
+  border-left: 4px solid #e87535;
+  padding: 17px;
+  border-radius: 5px;
+  margin-top: 18px;
+  color: #87401e;
+  font-size: 14px;
+}
+
+.repository {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.repo-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.repo-card h3 {
+  margin-bottom: 10px;
+}
+
+.repo-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.repo-label {
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  padding: 35px 0;
+  margin-top: 50px;
+  background: #202938;
+  color: #cbd5e1;
+  font-size: 13px;
+}
+
+@media(max-width: 850px) {
+  .roadmap {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .phase.prep,
+  .phase.web,
+  .phase.siem,
+  .phase.ml,
+  .phase.soar,
+  .phase.complete {
+    grid-column: span 1;
+  }
+
+  .weekly {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 550px) {
+  .header-inner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  nav { gap: 13px; }
+
+  .grid,
+  .repository,
+  .weekly,
+  .checkpoints {
+    grid-template-columns: 1fr;
+  }
+
+  .hero { padding-top: 50px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container header-inner">
+    <div class="logo">BLUE TEAM QUEST</div>
+    <nav>
+      <a href="#about">프로젝트</a>
+      <a href="#roadmap">로드맵</a>
+      <a href="#workflow">진행 방식</a>
+      <a href="#rules">보안 규칙</a>
+      <a href="#repository">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+<section class="hero" id="about">
+  <p class="tag">AI · CYBER SECURITY · BLUE TEAM</p>
+
+  <h1>Blue Team Quest</h1>
+
+  <p class="subtitle">
+    AI 튜터와 함께 만드는 나만의 보안관제 시스템
+  </p>
+
+  <p class="period">
+    2026.12.07(월) ~ 2027.03.05(금) · 총 13주
+  </p>
+</section>
+
+<section class="section" id="roadmap">
+  <h2 class="section-title">01. PROJECT ROADMAP</h2>
+  <p class="section-desc">
+    단계마다 만든 결과물이 다음 단계의 재료가 됩니다.
+  </p>
+
+  <div class="roadmap">
+
+    <div class="phase prep">
+      <h3>준비</h3>
+      <p class="weeks">1주</p>
+      <p>실습 랩<br>GitHub</p>
+    </div>
+
+    <div class="phase web">
+      <h3>공격 대상 웹앱</h3>
+      <p class="weeks">2~4주</p>
+      <p>Ubuntu 24.04 웹앱, 의도한 취약점 플래그, 보안 점검</p>
+    </div>
+
+    <div class="phase siem">
+      <h3>직접 만드는 SIEM</h3>
+      <p class="weeks">5~8주</p>
+      <p>수집 에이전트 → 수집 서버 → 탐지 룰 → 대시보드</p>
+    </div>
+
+    <div class="phase ml">
+      <h3>ML 이상 탐지</h3>
+      <p class="weeks">9~10주</p>
+      <p>데이터셋·모델, SIEM 연동</p>
+    </div>
+
+    <div class="phase soar">
+      <h3>직접 만드는 SOAR</h3>
+      <p class="weeks">11~12주</p>
+      <p>플레이북, 자동 대응, 케이스 관리</p>
+    </div>
+
+    <div class="phase complete">
+      <h3>완성</h3>
+      <p class="weeks">13주</p>
+      <p>포트폴리오 공개</p>
+    </div>
+
+  </div>
+
+  <div class="checkpoints">
+    <div class="checkpoint">
+      <strong>◎ 1차 점검</strong>
+      1/9(금)
+    </div>
+    <div class="checkpoint">
+      <strong>◎ 2차 점검</strong>
+      1/30(금)
+    </div>
+    <div class="checkpoint">
+      <strong>◎ 3차 점검</strong>
+      2/13(금)
+    </div>
+    <div class="checkpoint">
+      <strong>◎ 최종 점검</strong>
+      3/5(금)
+    </div>
+  </div>
+</section>
+
+<section class="section" id="workflow">
+  <h2 class="section-title">02. WEEKLY WORKFLOW</h2>
+  <p class="section-desc">
+    매주 과제 하나를 다음 순서로 진행합니다.
+  </p>
+
+  <div class="weekly">
+
+    <div class="step">
+      <span class="num">1</span>
+      <h3>과제 확인</h3>
+      <p>최소 완료 기준과 도전 목표를 읽고 이번 주 목표를 정합니다.</p>
+    </div>
+
+    <div class="step">
+      <span class="num">2</span>
+      <h3>방법 정하기</h3>
+      <p>사용할 언어와 도구를 선택하고 선택 이유를 기록합니다.</p>
+    </div>
+
+    <div class="step">
+      <span class="num">3</span>
+      <h3>AI와 만들기</h3>
+      <p>AI에게 요청하고, 내가 설명할 수 있을 때까지 이해합니다.</p>
+    </div>
+
+    <div class="step">
+      <span class="num">4</span>
+      <h3>직접 검증</h3>
+      <p>실행·공격·테스트로 정말 되는지 확인합니다. AI의 말만 믿지 않습니다.</p>
+    </div>
+
+    <div class="step">
+      <span class="num">5</span>
+      <h3>원인 찾고 해결</h3>
+      <p>오류 메시지와 공식 문서를 확인해 원인을 좁히고 고칩니다.</p>
+    </div>
+
+    <div class="step">
+      <span class="num">6</span>
+      <h3>문제 해결 로그</h3>
+      <p>AI가 틀린 지점, 원인, 해결 과정을 양식대로 기록합니다. 주 2건 이상.</p>
+    </div>
+
+    <div class="step">
+      <span class="num">7</span>
+      <h3>올리기</h3>
+      <p>코드는 GitHub 저장소에, 정리한 글은 포트폴리오에 올립니다.</p>
+    </div>
+
+  </div>
+
+  <p class="repeat-note">
+    ④~⑤는 문제가 해결될 때까지 반복합니다.
+    이 과정이 프로젝트에서 가장 중요한 부분입니다.
+  </p>
+</section>
+
+<section class="section">
+  <h2 class="section-title">03. PROJECT COMPONENTS</h2>
+  <p class="section-desc">
+    프로젝트를 구성하는 핵심 기술과 결과물입니다.
+  </p>
+
+  <div class="grid">
+
+    <div class="card">
+      <span class="number">PHASE 01 · WEEK 1</span>
+      <h3>Lab Environment</h3>
+      <p>Ubuntu 24.04 실습 환경과 GitHub 저장소 구성</p>
+    </div>
+
+    <div class="card">
+      <span class="number">PHASE 02 · WEEK 2~4</span>
+      <h3>Vulnerable Web App</h3>
+      <p>격리된 실습 환경에 의도한 취약점을 가진 웹앱을 만들고 점검</p>
+    </div>
+
+    <div class="card">
+      <span class="number">PHASE 03 · WEEK 5~8</span>
+      <h3>SIEM</h3>
+      <p>로그 수집, 서버 처리, 탐지 규칙, 보안 이벤트 대시보드</p>
+    </div>
+
+    <div class="card">
+      <span class="number">PHASE 04 · WEEK 9~10</span>
+      <h3>ML Detection</h3>
+      <p>데이터 기반 이상 탐지 모델을 만들고 SIEM과 연동</p>
+    </div>
+
+    <div class="card">
+      <span class="number">PHASE 05 · WEEK 11~12</span>
+      <h3>SOAR</h3>
+      <p>플레이북 기반 자동 대응과 보안 케이스 관리</p>
+    </div>
+
+    <div class="card">
+      <span class="number">PHASE 06 · WEEK 13</span>
+      <h3>Final Portfolio</h3>
+      <p>전체 구현 과정, 검증 결과, 문제 해결 사례를 정리하고 공개</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="rules">
+  <h2 class="section-title">04. SECURITY RULES</h2>
+  <p class="section-desc">
+    모든 실습은 아래 보안 규칙을 준수합니다.
+  </p>
+
+  <div class="rules">
+    <h3>반드시 지켜야 할 원칙</h3>
+
+    <ul>
+      <li>공격은 내 PC 안의 실습 랩에서만 진행합니다.</li>
+      <li>다른 사람의 PC, 학교망, 외부 사이트는 절대 공격 대상으로 삼지 않습니다.</li>
+      <li>취약점을 넣은 웹앱은 인터넷에 공개하지 않습니다.</li>
+      <li>인터넷에 공개하는 것은 GitHub Pages 포트폴리오뿐입니다.</li>
+      <li>비밀번호, API 키, 내부 IP, 원본 로그는 GitHub에 올리지 않습니다.</li>
+      <li>GitHub 저장소는 코드 저장소와 포트폴리오 저장소 두 개로 분리합니다.</li>
+      <li>도구를 선택한 이유와 사용 과정을 기록합니다.</li>
+      <li>AI가 만든 코드는 내가 설명할 수 있을 때만 커밋합니다.</li>
+      <li>문제 해결 로그는 매주 최소 2건 이상 작성합니다.</li>
+    </ul>
+  </div>
+
+  <div class="warning">
+    <strong>보안 주의</strong><br>
+    취약점 테스트 및 공격 실습은 반드시 로컬 격리 환경에서만 수행합니다.
+    공개용 포트폴리오에는 민감정보가 제거된 설명과 증거만 사용합니다.
+  </div>
+</section>
+
+<section class="section" id="repository">
+  <h2 class="section-title">05. GITHUB REPOSITORIES</h2>
+  <p class="section-desc">
+    실습 코드와 공개 포트폴리오를 분리하여 관리합니다.
+  </p>
+
+  <div class="repository">
+
+    <div class="repo-card">
+      <span class="repo-label">REPOSITORY 01 · PRIVATE</span>
+      <h3>Blue Team Quest Code</h3>
+      <p>
+        실제 구현 코드, 웹앱, SIEM, ML 탐지,
+        SOAR 및 문제 해결 로그를 관리합니다.
+      </p>
+      <p><strong>Repository:</strong> blue-team-quest</p>
+      <p><strong>Directory:</strong> logs/</p>
+      <p>상태: 저장소 생성 예정</p>
+    </div>
+
+    <div class="repo-card">
+      <span class="repo-label">REPOSITORY 02 · PUBLIC</span>
+      <h3>Portfolio Website</h3>
+      <p>
+        프로젝트 소개, 진행 일정, 기술,
+        검증 결과 및 공개 가능한 문제 해결 사례를 관리합니다.
+      </p>
+      <p><strong>Repository:</strong> gkausehlsek.github.io</p>
+      <p><strong>Hosting:</strong> GitHub Pages</p>
+      <p>
+        <a href="https://github.com/gkausehlsek">
+          GitHub 프로필 보기 →
+        </a>
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">06. PROJECT PHILOSOPHY</h2>
+
+  <div class="card">
+    <h3>AI가 만든 결과보다, 검증하고 해결한 과정이 중요합니다.</h3>
+    <p>
+      이 프로젝트의 목표는 AI를 이용해 코드를 빠르게 만드는 데 그치지 않습니다.
+      AI의 답변을 직접 검증하고, 잘못된 결과가 발생하면 원인을 분석하고,
+      공식 문서를 참고해 해결하는 과정을 통해 실제 보안 역량을 쌓는 것입니다.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>BLUE TEAM QUEST · AI & CYBER SECURITY</p>
+  <p>2026.12.07 – 2027.03.05</p>
+  <p>Learning · Building · Verifying · Securing</p>
+</footer>
+
+</body>
+</html>
