@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -6,1145 +5,337 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Blue Team Quest. 13주 동안 웹앱 공격, SIEM, ML 이상 탐지, SOAR를 직접 구축하는 보안 프로젝트.">
 <title>이루리 | Security Portfolio</title>
-
 <style>
 :root {
-  --bg: #0B0D10;
-  --surface: #171B21;
-  --surface2: #1D232C;
-  --surface3: #11151B;
-  --text: #F3F4F6;
-  --muted: #A1AAB5;
-  --silver: #C5CBD3;
-  --border: #303741;
-  --blue: #67C8F5;
-  --blue-glow: rgba(103,200,245,.22);
-  --cyan: #22D3EE;
-  --purple: #A78BFA;
-  --purple-glow: rgba(167,139,250,.2);
-  --green: #4ADE80;
-  --green-glow: rgba(74,222,128,.2);
+  --bg:#090C11; --surface:#141A22; --surface2:#1B2430; --surface3:#10161E;
+  --text:#F3F6FA; --muted:#A1AAB5; --silver:#C5CBD3; --border:#303B49;
+  --blue:#69CFFF; --cyan:#22D3EE; --purple:#B49AFF; --green:#5BE28C;
 }
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  color:var(--text);font-family:Arial,"Malgun Gothic",sans-serif;line-height:1.7;
+  background:radial-gradient(ellipse at 50% -10%,rgba(36,82,119,.22),transparent 48%),var(--bg);
 }
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 90px;
-}
-
-body {
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(31,52,72,.18), transparent 45%),
-    var(--bg);
-  color: var(--text);
-  font-family: Arial, "Malgun Gothic", sans-serif;
-  line-height: 1.7;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.container {
-  width: min(1280px, 92%);
-  margin: auto;
-}
-
-/* HEADER */
-
-header {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: rgba(8,11,15,.94);
-  border-bottom: 1px solid #252D37;
-  backdrop-filter: blur(14px);
-}
-
-.header-inner {
-  min-height: 68px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 25px;
-}
-
-.logo {
-  color: #F3F4F6;
-  font-size: 10px;
-  font-weight: 900;
-  letter-spacing: 2px;
-}
-
-.logo span {
-  color: var(--blue);
-}
-
-nav {
-  display: flex;
-  gap: 28px;
-  flex-wrap: wrap;
-}
-
-nav a {
-  font-size: 12px;
-  color: #AEB8C4;
-  transition: .2s;
-}
-
-nav a:hover {
-  color: var(--blue);
-}
+a{color:inherit;text-decoration:none}
+.container{width:min(1320px,93%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(7,10,15,.94);border-bottom:1px solid #26313D;backdrop-filter:blur(16px)}
+.header-inner{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.logo{font-size:12px;font-weight:900;letter-spacing:2px;color:#F3F6FA;white-space:nowrap}
+.logo span{color:var(--blue)}
+nav{display:flex;gap:28px;flex-wrap:wrap}
+nav a{font-size:12px;color:#AEB8C4;transition:.2s}
+nav a:hover{color:var(--blue)}
 
 /* HERO */
-
-.hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  min-height: 390px;
-  margin-top: 28px;
-  padding: 65px 65px;
-  display: flex;
-  align-items: center;
-  border: 1px solid #263C50;
-  border-radius: 18px;
+.hero{
+  position:relative;isolation:isolate;overflow:hidden;min-height:430px;margin-top:28px;padding:62px 66px;
+  display:flex;align-items:center;border:1px solid #28445B;border-radius:18px;
   background:
-    radial-gradient(ellipse at 78% 48%, rgba(0,125,220,.24), transparent 36%),
-    linear-gradient(115deg, #07111C 0%, #0B1928 55%, #102B45 100%);
-  box-shadow: 0 20px 55px rgba(0,0,0,.4);
+    radial-gradient(ellipse at 78% 48%,rgba(0,139,255,.24),transparent 34%),
+    radial-gradient(ellipse at 55% 110%,rgba(20,91,151,.18),transparent 45%),
+    linear-gradient(112deg,#07111D 0%,#0A1928 54%,#102B45 100%);
+  box-shadow:0 24px 65px rgba(0,0,0,.46),inset 0 1px rgba(255,255,255,.035);
 }
-
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  opacity: .48;
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:-1;opacity:.52;
   background-image:
-    radial-gradient(circle, #42BFFF 1.5px, transparent 2px),
-    linear-gradient(30deg, transparent 49.7%, rgba(50,164,255,.3) 50%, transparent 50.3%),
-    linear-gradient(145deg, transparent 49.7%, rgba(50,164,255,.2) 50%, transparent 50.3%),
-    linear-gradient(90deg, transparent 49.7%, rgba(50,164,255,.16) 50%, transparent 50.3%);
-  background-size: 95px 85px, 170px 150px, 210px 180px, 180px 160px;
-  background-position: right center;
-  mask-image: linear-gradient(90deg, transparent, black 45%);
+    radial-gradient(circle,#53C8FF 1.4px,transparent 2px),
+    linear-gradient(30deg,transparent 49.7%,rgba(50,164,255,.26) 50%,transparent 50.3%),
+    linear-gradient(145deg,transparent 49.7%,rgba(50,164,255,.2) 50%,transparent 50.3%),
+    linear-gradient(90deg,transparent 49.7%,rgba(50,164,255,.13) 50%,transparent 50.3%);
+  background-size:95px 85px,170px 150px,210px 180px,180px 160px;
+  background-position:right center;mask-image:linear-gradient(90deg,transparent 5%,black 42%,black);
 }
-
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background: linear-gradient(90deg, #07111C 0%, rgba(7,17,28,.95) 35%, rgba(7,17,28,.2) 100%);
+.hero::after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(90deg,#07111D 0%,rgba(7,17,29,.97) 35%,rgba(7,17,29,.48) 62%,rgba(7,17,29,.08) 100%);
 }
-
-.hero-content {
-  position: relative;
-  z-index: 3;
-  max-width: 650px;
+.hero-content{position:relative;z-index:3;max-width:650px}
+.hero-tag{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:3px}
+.hero h1{margin:19px 0 18px;color:#F7FAFC;font-size:clamp(38px,5vw,62px);line-height:1.27;letter-spacing:-2.5px;font-weight:900;text-shadow:0 4px 25px rgba(0,0,0,.5)}
+.hero h1 span{color:var(--blue);text-shadow:0 0 25px rgba(103,200,245,.4)}
+.hero-subtitle{color:#B8C9D9;font-size:14px;margin-bottom:17px;letter-spacing:1.4px}
+.hero-period{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(103,200,245,.45);background:rgba(9,35,55,.72);border-radius:5px;padding:7px 13px;color:#D7EFFF;font-size:12px}
+.hero-period::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 10px var(--blue)}
+.hero-art{
+  position:absolute;z-index:2;width:min(43%,500px);height:370px;right:3.5%;top:50%;transform:translateY(-50%);
+  filter:drop-shadow(0 0 25px rgba(0,145,255,.3));
 }
+.hero-art svg{width:100%;height:100%;overflow:visible}
 
-.hero-tag {
-  color: var(--blue);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 3px;
-}
-
-.hero h1 {
-  margin: 20px 0 18px;
-  color: #F7FAFC;
-  font-size: clamp(38px, 5vw, 61px);
-  line-height: 1.28;
-  letter-spacing: -2.5px;
-  font-weight: 900;
-  text-shadow: 0 4px 25px rgba(0,0,0,.5);
-}
-
-.hero h1 span {
-  color: var(--blue);
-  text-shadow: 0 0 24px rgba(103,200,245,.3);
-}
-
-.hero-subtitle {
-  color: #B8C9D9;
-  font-size: 14px;
-  margin-bottom: 17px;
-}
-
-.hero-period {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  border: 1px solid rgba(103,200,245,.45);
-  background: rgba(9,35,55,.65);
-  border-radius: 5px;
-  padding: 7px 13px;
-  color: #D7EFFF;
-  font-size: 12px;
-}
-
-.hero-period::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--blue);
-  box-shadow: 0 0 10px var(--blue);
-}
-
-.hero-art {
-  position: absolute;
-  z-index: 2;
-  width: 390px;
-  height: 330px;
-  right: 5%;
-  top: 50%;
-  transform: translateY(-50%);
-  filter: drop-shadow(0 0 24px rgba(0,145,255,.3));
-}
-
-.hero-art svg {
-  width: 100%;
-  height: 100%;
-}
-
-/* SECTION COMMON */
-
-.section {
-  padding: 60px 0 0;
-}
-
-.section-heading {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  margin-bottom: 7px;
-}
-
-.section-index {
-  color: var(--blue);
-  font-size: 13px;
-  font-weight: 900;
-  letter-spacing: 1px;
-}
-
-.section-title {
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: .3px;
-}
-
-.section-desc {
-  color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 25px;
-}
+/* COMMON */
+.section{padding:62px 0 0}
+.section-heading{display:flex;align-items:center;gap:13px;margin-bottom:7px}
+.section-index{color:var(--blue);font-size:13px;font-weight:900;letter-spacing:1px}
+.section-title{font-size:22px;font-weight:800;letter-spacing:.3px}
+.section-desc{color:var(--muted);font-size:13px;margin-bottom:25px}
 
 /* ROADMAP */
-
-.roadmap-shell {
-  padding: 25px;
-  background: linear-gradient(145deg, #151B23, #10151B);
-  border: 1px solid #303A46;
-  border-radius: 14px;
+.roadmap-shell{padding:27px;background:linear-gradient(145deg,#151D27,#0F151D);border:1px solid #303C49;border-radius:14px;box-shadow:inset 0 1px rgba(255,255,255,.025)}
+.roadmap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;align-items:stretch}
+.phase{
+  position:relative;min-width:0;min-height:190px;padding:20px 15px;border:1px solid var(--border);border-radius:10px;
+  background:linear-gradient(145deg,#202A36,#141B24);transition:transform .25s,box-shadow .25s;
 }
-
-.roadmap {
-  display: grid;
-  grid-template-columns: 1fr 20px 1.35fr 20px 1.55fr 20px 1.2fr 20px 1.2fr 20px 1fr;
-  align-items: stretch;
-  gap: 5px;
+.phase:not(:last-child)::after{
+  content:"";position:absolute;z-index:3;right:-17px;top:50%;width:14px;height:14px;
+  border-top:2px solid #8DA4B9;border-right:2px solid #8DA4B9;transform:translateY(-50%) rotate(45deg);
+  filter:drop-shadow(0 0 5px rgba(103,200,245,.4));
 }
+.phase:hover{transform:translateY(-5px);box-shadow:0 12px 25px rgba(0,0,0,.24)}
+.phase-number{display:block;color:#A1AAB5;font-size:10px;letter-spacing:1px;font-weight:800;margin-bottom:12px}
+.phase h3{font-size:16px;line-height:1.4;margin-bottom:9px;word-break:keep-all}
+.phase .weeks{display:inline-block;font-size:11px;font-weight:800;margin-bottom:12px}
+.phase p:last-child{color:#AEB8C4;font-size:11px;line-height:1.7}
+.phase.web{border-color:#267EB5;background:linear-gradient(145deg,#13283A,#111B26);box-shadow:inset 0 0 24px rgba(45,153,220,.08)}
+.phase.web h3,.phase.web .weeks{color:var(--blue)}
+.phase.siem{border-color:var(--cyan);background:linear-gradient(145deg,#102A33,#111A22);box-shadow:0 0 18px rgba(34,211,238,.08),inset 0 0 25px rgba(34,211,238,.08)}
+.phase.siem h3,.phase.siem .weeks{color:var(--cyan)}
+.phase.ml{border-color:var(--purple);background:linear-gradient(145deg,#251D38,#17151F);box-shadow:0 0 18px rgba(180,154,255,.08),inset 0 0 25px rgba(180,154,255,.08)}
+.phase.ml h3,.phase.ml .weeks{color:var(--purple)}
+.phase.soar{border-color:var(--green);background:linear-gradient(145deg,#142D21,#111B17);box-shadow:0 0 18px rgba(91,226,140,.08),inset 0 0 25px rgba(91,226,140,.08)}
+.phase.soar h3,.phase.soar .weeks{color:var(--green)}
+.checkpoints{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.checkpoint{text-align:center;padding:13px;border:1px solid #303741;border-radius:8px;background:#11161D;color:#A1AAB5;font-size:11px}
+.checkpoint strong{display:block;color:var(--silver);font-size:13px;margin-bottom:3px}
 
-.phase {
-  position: relative;
-  min-width: 0;
-  min-height: 180px;
-  padding: 20px 14px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: linear-gradient(145deg, #202731, #141920);
-  transition: transform .25s, box-shadow .25s;
-}
-
-.phase:hover {
-  transform: translateY(-5px);
-}
-
-.phase .phase-number {
-  display: block;
-  color: #A1AAB5;
-  font-size: 10px;
-  letter-spacing: 1px;
-  font-weight: 800;
-  margin-bottom: 12px;
-}
-
-.phase h3 {
-  font-size: 16px;
-  line-height: 1.4;
-  margin-bottom: 9px;
-}
-
-.phase .weeks {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 800;
-  margin-bottom: 12px;
-}
-
-.phase p:last-child {
-  color: #AEB8C4;
-  font-size: 11px;
-  line-height: 1.7;
-}
-
-.phase.web {
-  border-color: #267EB5;
-  background: linear-gradient(145deg, #13283A, #111B26);
-  box-shadow: inset 0 0 24px rgba(45,153,220,.08);
-}
-
-.phase.web h3,
-.phase.web .weeks {
-  color: var(--blue);
-}
-
-.phase.siem {
-  border-color: var(--cyan);
-  background: linear-gradient(145deg, #102A33, #111A22);
-  box-shadow: 0 0 18px rgba(34,211,238,.08), inset 0 0 25px rgba(34,211,238,.08);
-}
-
-.phase.siem h3,
-.phase.siem .weeks {
-  color: var(--cyan);
-}
-
-.phase.ml {
-  border-color: var(--purple);
-  background: linear-gradient(145deg, #251D38, #17151F);
-  box-shadow: 0 0 18px rgba(167,139,250,.08), inset 0 0 25px rgba(167,139,250,.08);
-}
-
-.phase.ml h3,
-.phase.ml .weeks {
-  color: var(--purple);
-}
-
-.phase.soar {
-  border-color: var(--green);
-  background: linear-gradient(145deg, #142D21, #111B17);
-  box-shadow: 0 0 18px rgba(74,222,128,.08), inset 0 0 25px rgba(74,222,128,.08);
-}
-
-.phase.soar h3,
-.phase.soar .weeks {
-  color: var(--green);
-}
-
-.phase-arrow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #637487;
-  font-size: 20px;
-}
-
-.checkpoints {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin-top: 20px;
-}
-
-.checkpoint {
-  text-align: center;
-  padding: 13px;
-  border: 1px solid #303741;
-  border-radius: 8px;
-  background: #11161D;
-  color: #A1AAB5;
-  font-size: 11px;
-}
-
-.checkpoint strong {
-  display: block;
-  color: var(--silver);
-  font-size: 13px;
-  margin-bottom: 3px;
-}
+/* WEEKLY WORKFLOW */
+.workflow-panel{padding:28px 25px 24px;border:1px solid #303741;border-radius:14px;background:linear-gradient(145deg,#151B23,#10151B)}
+.weekly{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:13px;position:relative}
+.step{position:relative;z-index:1;min-width:0;min-height:190px;padding:17px 13px;border:1px solid #303741;border-radius:10px;background:linear-gradient(145deg,#202731,#151A21)}
+.step:not(:last-child)::after{content:"";position:absolute;right:-11px;top:48%;width:9px;height:9px;border-top:2px solid #8293A5;border-right:2px solid #8293A5;transform:rotate(45deg);z-index:3}
+.step .num{display:grid;place-items:center;width:31px;height:31px;margin-bottom:13px;border-radius:8px;color:#07111C;background:var(--blue);font-size:13px;font-weight:900;box-shadow:0 0 14px rgba(103,200,245,.2)}
+.step:nth-child(4) .num{background:var(--cyan)}
+.step:nth-child(5) .num{background:var(--purple)}
+.step:nth-child(6) .num{background:var(--green)}
+.step h3{color:#F3F4F6;font-size:13px;margin-bottom:8px;word-break:keep-all}
+.step p{color:#A1AAB5;font-size:10px;line-height:1.65;word-break:keep-all}
+.step:nth-child(4){border-color:rgba(34,211,238,.5)}
+.step:nth-child(5){border-color:rgba(180,154,255,.5)}
+.step:nth-child(6){border-color:rgba(91,226,140,.5)}
+.workflow-loop{position:relative;height:36px;margin:0 5%}
+.workflow-loop::before{content:"";position:absolute;left:7.1%;right:7.1%;top:8px;height:16px;border-bottom:1px solid #4A7897;border-left:1px solid #4A7897;border-right:1px solid #4A7897;border-radius:0 0 12px 12px}
+.workflow-loop::after{content:"↶";position:absolute;left:6.1%;top:8px;color:var(--blue);font-size:17px;line-height:1;text-shadow:0 0 10px rgba(103,200,245,.6)}
+.repeat-note{text-align:center;color:#9CAAB8;font-size:12px;margin-top:4px}
+.repeat-note span{color:var(--blue);font-weight:800}
 
 /* COMPONENT CARDS */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{position:relative;overflow:hidden;padding:24px;min-height:150px;background:linear-gradient(145deg,#1B222B,#13181F);border:1px solid #303741;border-radius:11px;transition:.25s}
+.card:hover{transform:translateY(-4px);border-color:#526477;box-shadow:0 12px 28px rgba(0,0,0,.3)}
+.card .number{color:#8997A7;font-size:10px;font-weight:800;letter-spacing:1px}
+.card h3{margin:9px 0 7px;color:#F3F4F6;font-size:17px}
+.card p{color:var(--muted);font-size:12px}
+.card.siem-card{border-color:rgba(34,211,238,.65);box-shadow:inset 0 0 25px rgba(34,211,238,.045)}
+.card.siem-card h3,.card.siem-card .number{color:var(--cyan)}
+.card.ml-card{border-color:rgba(180,154,255,.65);box-shadow:inset 0 0 25px rgba(180,154,255,.045)}
+.card.ml-card h3,.card.ml-card .number{color:var(--purple)}
+.card.soar-card{border-color:rgba(91,226,140,.65);box-shadow:inset 0 0 25px rgba(91,226,140,.045)}
+.card.soar-card h3,.card.soar-card .number{color:var(--green)}
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
+/* SECURITY */
+.rules{padding:30px;border:1px solid #354251;border-radius:12px;background:linear-gradient(135deg,#1B222B,#11161D)}
+.rules h3{color:var(--blue);font-size:17px;margin-bottom:15px}
+.rules ul{padding-left:20px}
+.rules li{color:#C5CBD3;font-size:12px;margin:9px 0}
+.warning{margin-top:15px;padding:16px;border:1px solid #586777;border-left:3px solid var(--blue);border-radius:7px;background:#1B2631;color:#D5DDE6;font-size:12px}
+.warning strong{color:var(--blue)}
 
-.card {
-  position: relative;
-  overflow: hidden;
-  padding: 24px;
-  min-height: 150px;
-  background: linear-gradient(145deg, #1B222B, #13181F);
-  border: 1px solid #303741;
-  border-radius: 11px;
-  transition: .25s;
-}
+/* REPOSITORIES */
+.repository{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.repo-card{padding:25px;border:1px solid #303741;border-radius:11px;background:linear-gradient(145deg,#1B222B,#13181F)}
+.repo-label{color:var(--blue);font-size:10px;font-weight:900;letter-spacing:1px}
+.repo-card h3{margin:10px 0;color:#F3F4F6;font-size:18px}
+.repo-card p{margin-top:7px;color:var(--muted);font-size:12px}
+.repo-card strong{color:#D5DDE6}
+.repo-card a{display:inline-block;color:var(--blue);font-weight:700}
+.repo-card a:hover{color:#B5E9FF;text-decoration:underline}
 
-.card:hover {
-  transform: translateY(-4px);
-  border-color: #526477;
-  box-shadow: 0 12px 28px rgba(0,0,0,.3);
-}
-
-.card .number {
-  color: #8997A7;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1px;
-}
-
-.card h3 {
-  margin: 9px 0 7px;
-  color: #F3F4F6;
-  font-size: 17px;
-}
-
-.card p {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.card.siem-card {
-  border-color: rgba(34,211,238,.65);
-  box-shadow: inset 0 0 25px rgba(34,211,238,.045);
-}
-
-.card.siem-card h3,
-.card.siem-card .number {
-  color: var(--cyan);
-}
-
-.card.ml-card {
-  border-color: rgba(167,139,250,.65);
-  box-shadow: inset 0 0 25px rgba(167,139,250,.045);
-}
-
-.card.ml-card h3,
-.card.ml-card .number {
-  color: var(--purple);
-}
-
-.card.soar-card {
-  border-color: rgba(74,222,128,.65);
-  box-shadow: inset 0 0 25px rgba(74,222,128,.045);
-}
-
-.card.soar-card h3,
-.card.soar-card .number {
-  color: var(--green);
-}
-
-/* WORKFLOW */
-
-.workflow-panel {
-  padding: 25px;
-  border: 1px solid #303741;
-  border-radius: 14px;
-  background: linear-gradient(145deg, #151B23, #10151B);
-}
-
-.weekly {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 12px;
-}
-
-.step {
-  position: relative;
-  min-height: 185px;
-  padding: 17px 13px;
-  border: 1px solid #303741;
-  border-radius: 10px;
-  background: linear-gradient(145deg, #202731, #151A21);
-}
-
-.step:not(:last-child)::after {
-  content: "›";
-  position: absolute;
-  right: -13px;
-  top: 45%;
-  z-index: 2;
-  color: #8293A5;
-  font-size: 23px;
-  font-weight: bold;
-}
-
-.step .num {
-  display: grid;
-  place-items: center;
-  width: 31px;
-  height: 31px;
-  margin-bottom: 13px;
-  border-radius: 8px;
-  color: #07111C;
-  background: var(--blue);
-  font-size: 13px;
-  font-weight: 900;
-  box-shadow: 0 0 14px rgba(103,200,245,.2);
-}
-
-.step:nth-child(4) .num {
-  background: var(--cyan);
-}
-
-.step:nth-child(5) .num {
-  background: var(--purple);
-}
-
-.step:nth-child(6) .num {
-  background: var(--green);
-}
-
-.step h3 {
-  color: #F3F4F6;
-  font-size: 13px;
-  margin-bottom: 8px;
-}
-
-.step p {
-  color: #A1AAB5;
-  font-size: 10px;
-  line-height: 1.65;
-}
-
-.step:nth-child(4) {
-  border-color: rgba(34,211,238,.5);
-}
-
-.step:nth-child(5) {
-  border-color: rgba(167,139,250,.5);
-}
-
-.step:nth-child(6) {
-  border-color: rgba(74,222,128,.5);
-}
-
-.repeat-note {
-  text-align: center;
-  color: #9CAAB8;
-  font-size: 12px;
-  margin-top: 20px;
-}
-
-.repeat-note span {
-  color: var(--blue);
-  font-weight: 800;
-}
-
-/* SECURITY RULES */
-
-.rules {
-  padding: 30px;
-  border: 1px solid #354251;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #1B222B, #11161D);
-}
-
-.rules h3 {
-  color: var(--blue);
-  font-size: 17px;
-  margin-bottom: 15px;
-}
-
-.rules ul {
-  padding-left: 20px;
-}
-
-.rules li {
-  color: #C5CBD3;
-  font-size: 12px;
-  margin: 9px 0;
-}
-
-.warning {
-  margin-top: 15px;
-  padding: 16px;
-  border: 1px solid #586777;
-  border-left: 3px solid var(--blue);
-  border-radius: 7px;
-  background: #1B2631;
-  color: #D5DDE6;
-  font-size: 12px;
-}
-
-.warning strong {
-  color: var(--blue);
-}
-
-/* REPOSITORY */
-
-.repository {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-
-.repo-card {
-  padding: 25px;
-  border: 1px solid #303741;
-  border-radius: 11px;
-  background: linear-gradient(145deg, #1B222B, #13181F);
-}
-
-.repo-label {
-  color: var(--blue);
-  font-size: 10px;
-  font-weight: 900;
-  letter-spacing: 1px;
-}
-
-.repo-card h3 {
-  margin: 10px 0;
-  color: #F3F4F6;
-  font-size: 18px;
-}
-
-.repo-card p {
-  margin-top: 7px;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.repo-card strong {
-  color: #D5DDE6;
-}
-
-.repo-card a {
-  display: inline-block;
-  color: var(--blue);
-  font-weight: 700;
-}
-
-.repo-card a:hover {
-  color: #B5E9FF;
-  text-decoration: underline;
-}
-
-/* PHILOSOPHY */
-
-.philosophy {
-  padding: 27px;
-  border: 1px solid #354251;
-  border-left: 3px solid var(--blue);
-  border-radius: 10px;
-  background: linear-gradient(145deg, #1B222B, #13181F);
-}
-
-.philosophy h3 {
-  color: #F3F4F6;
-  font-size: 17px;
-  margin-bottom: 9px;
-}
-
-.philosophy p {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-/* FOOTER */
-
-footer {
-  margin-top: 70px;
-  padding: 35px 15px;
-  text-align: center;
-  border-top: 1px solid #252D37;
-  background: #080B0F;
-  color: #8D99A7;
-  font-size: 11px;
-}
-
-footer p + p {
-  margin-top: 5px;
-}
+/* PHILOSOPHY + FOOTER */
+.philosophy{padding:27px;border:1px solid #354251;border-left:3px solid var(--blue);border-radius:10px;background:linear-gradient(145deg,#1B222B,#13181F)}
+.philosophy h3{color:#F3F4F6;font-size:17px;margin-bottom:9px}
+.philosophy p{color:var(--muted);font-size:13px}
+footer{margin-top:70px;padding:35px 15px;text-align:center;border-top:1px solid #252D37;background:#080B0F;color:#8D99A7;font-size:11px}
+footer p+p{margin-top:5px}
 
 /* RESPONSIVE */
-
-@media(max-width: 1150px) {
-  .roadmap {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .phase-arrow {
-    display: none;
-  }
-
-  .weekly {
-    grid-template-columns: repeat(4, 1fr);
-  }
-
-  .step:not(:last-child)::after {
-    display: none;
-  }
+@media(max-width:1180px){
+  .roadmap{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .phase:not(:last-child)::after{display:none}
+  .weekly{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+  .step:not(:last-child)::after{display:none}
+  .workflow-loop{display:none}
+  .repeat-note{margin-top:18px}
 }
-
-@media(max-width: 800px) {
-  .hero {
-    min-height: 350px;
-    padding: 45px 35px;
-  }
-
-  .hero-art {
-    right: -35px;
-    opacity: .48;
-    width: 300px;
-  }
-
-  .hero::after {
-    background: linear-gradient(90deg, #07111C 0%, rgba(7,17,28,.93) 55%, rgba(7,17,28,.45) 100%);
-  }
-
-  nav {
-    gap: 15px;
-  }
-
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .weekly {
-    grid-template-columns: repeat(2, 1fr);
-  }
+@media(max-width:800px){
+  .hero{min-height:370px;padding:45px 35px}
+  .hero-art{right:-30px;width:48%;opacity:.58}
+  .hero::after{background:linear-gradient(90deg,#07111D 0%,rgba(7,17,29,.94) 55%,rgba(7,17,29,.42) 100%)}
+  nav{gap:15px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .weekly{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-
-@media(max-width: 550px) {
-  .header-inner {
-    align-items: flex-start;
-    flex-direction: column;
-    padding: 13px 0;
-    gap: 9px;
-  }
-
-  nav {
-    gap: 13px;
-  }
-
-  nav a {
-    font-size: 11px;
-  }
-
-  .hero {
-    min-height: 340px;
-    padding: 38px 22px;
-  }
-
-  .hero h1 {
-    font-size: 36px;
-    letter-spacing: -1.5px;
-  }
-
-  .hero-art {
-    width: 220px;
-    right: -65px;
-    top: 67%;
-    opacity: .25;
-  }
-
-  .section {
-    padding-top: 45px;
-  }
-
-  .section-title {
-    font-size: 19px;
-  }
-
-  .roadmap {
-    grid-template-columns: 1fr;
-  }
-
-  .phase {
-    min-height: auto;
-  }
-
-  .checkpoints {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .grid,
-  .weekly,
-  .repository {
-    grid-template-columns: 1fr;
-  }
-
-  .roadmap-shell,
-  .workflow-panel {
-    padding: 15px;
-  }
-
-  .rules {
-    padding: 22px;
-  }
+@media(max-width:550px){
+  .header-inner{align-items:flex-start;flex-direction:column;padding:13px 0;gap:9px}
+  nav{gap:13px} nav a{font-size:11px}
+  .hero{min-height:350px;padding:38px 22px}
+  .hero h1{font-size:36px;letter-spacing:-1.5px}
+  .hero-art{width:250px;right:-85px;top:68%;opacity:.3}
+  .section{padding-top:46px}
+  .section-title{font-size:19px}
+  .roadmap{grid-template-columns:1fr}
+  .phase{min-height:auto}
+  .checkpoints{grid-template-columns:repeat(2,1fr)}
+  .grid,.weekly,.repository{grid-template-columns:1fr}
+  .roadmap-shell,.workflow-panel{padding:15px}
+  .rules{padding:22px}
 }
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 </style>
 </head>
-
 <body>
-
 <header>
   <div class="container header-inner">
-    <div class="logo">BLUE TEAM <span>QUEST</span></div>
+    <div class="logo"> 이루리 <span>BLUE TEAM QUEST</span></div>
     <nav>
-      <a href="#about">프로젝트</a>
-      <a href="#roadmap">로드맵</a>
-      <a href="#workflow">진행 방식</a>
-      <a href="#rules">보안 규칙</a>
-      <a href="#repository">GitHub</a>
+      <a href="#about">프로젝트</a><a href="#roadmap">로드맵</a><a href="#workflow">진행 방식</a><a href="#rules">보안 규칙</a><a href="#repository">GitHub</a>
     </nav>
   </div>
 </header>
 
 <main class="container">
-
-<!-- HERO -->
-
 <section class="hero" id="about">
-
   <div class="hero-content">
     <p class="hero-tag">INFRA SECURITY · BLUE TEAM</p>
-
-    <h1>
-      서비스를 만들고<br>
-      직접 공격하고<br>
-      공격에 대응하는<br>
-      <span>보안 시스템</span>
-    </h1>
-
-    <p class="hero-subtitle">
-      BUILD · DETECT · RESPOND
-    </p>
-
-    <p class="hero-period">
-      2026.12.07(월) ~ 2027.03.05(금) · 총 13주
-    </p>
+    <h1>서비스를 만들고<br>직접 공격하고<br>공격에 대응하는<br><span>보안 시스템</span></h1>
+    <p class="hero-subtitle">IT 인프라 보안 취업을 준비하고 있는 이루리 입니다. 직접 만들고 공격하고 대응하는 과정을 기록합니다</p>
+    <p class="hero-period">2026.12.07(월) ~ 2027.03.05(금) · 총 13주</p>
   </div>
 
   <div class="hero-art" aria-hidden="true">
-    <svg viewBox="0 0 400 340" fill="none"
-         xmlns="http://www.w3.org/2000/svg">
+    <svg viewBox="0 0 500 390" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="shield" x1="200" y1="25" x2="200" y2="310" gradientUnits="userSpaceOnUse">
-          <stop stop-color="#83D9FF"/>
-          <stop offset=".48" stop-color="#168BDB"/>
-          <stop offset="1" stop-color="#073B70"/>
+        <linearGradient id="shieldOuter" x1="250" y1="20" x2="250" y2="355" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#B9EEFF"/><stop offset=".22" stop-color="#45BDF7"/><stop offset=".62" stop-color="#087CCB"/><stop offset="1" stop-color="#062B58"/>
         </linearGradient>
-        <linearGradient id="shieldInside" x1="200" y1="35" x2="200" y2="290" gradientUnits="userSpaceOnUse">
-          <stop stop-color="#147FC0" stop-opacity=".4"/>
-          <stop offset="1" stop-color="#06172D" stop-opacity=".92"/>
+        <linearGradient id="shieldFace" x1="250" y1="40" x2="250" y2="330" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#176FA8" stop-opacity=".82"/><stop offset=".48" stop-color="#0B3156" stop-opacity=".94"/><stop offset="1" stop-color="#06172D"/>
         </linearGradient>
-        <linearGradient id="lock" x1="150" y1="120" x2="250" y2="245" gradientUnits="userSpaceOnUse">
-          <stop stop-color="#B5EDFF"/>
-          <stop offset=".5" stop-color="#2BADEB"/>
-          <stop offset="1" stop-color="#0871B8"/>
+        <linearGradient id="shieldFacet" x1="120" y1="80" x2="365" y2="300" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#83DFFF" stop-opacity=".26"/><stop offset=".5" stop-color="#168BDB" stop-opacity=".04"/><stop offset="1" stop-color="#02152A" stop-opacity=".55"/>
         </linearGradient>
-        <filter id="blueGlow" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="7" result="blur"/>
-          <feMerge>
-            <feMergeNode in="blur"/>
-            <feMergeNode in="SourceGraphic"/>
-          </feMerge>
-        </filter>
+        <linearGradient id="metal" x1="175" y1="115" x2="315" y2="290" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#E5FAFF"/><stop offset=".18" stop-color="#8DDEFF"/><stop offset=".48" stop-color="#2CA8E8"/><stop offset=".8" stop-color="#0872B8"/><stop offset="1" stop-color="#034477"/>
+        </linearGradient>
+        <linearGradient id="metalSide" x1="170" y1="190" x2="320" y2="290" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#4EC5F8"/><stop offset="1" stop-color="#03406E"/>
+        </linearGradient>
+        <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="13"/></filter>
       </defs>
-
-      <!-- Network -->
-      <g stroke="#25A9F3" stroke-opacity=".65" stroke-width="1.2">
-        <path d="M0 75 L75 35 L120 105 L35 165"/>
-        <path d="M75 35 L180 15 L260 55 L370 10"/>
-        <path d="M35 165 L110 245 L190 300"/>
-        <path d="M260 55 L350 125 L380 230"/>
-        <path d="M120 105 L290 155 L350 125"/>
-        <path d="M110 245 L200 265 L320 260"/>
+      <!-- Network mesh -->
+      <g stroke="#35B8FF" stroke-opacity=".5" stroke-width="1.2">
+        <path d="M8 93 82 45 137 105 35 184 8 93Z"/><path d="M82 45 190 18 260 55 420 24"/>
+        <path d="M35 184 105 292 190 350 250 370"/><path d="M260 55 405 112 475 205"/>
+        <path d="M137 105 360 155 405 112"/><path d="M105 292 225 315 390 300"/>
+        <path d="M420 24 475 205 390 300"/>
       </g>
-
-      <g fill="#59C9FF" filter="url(#blueGlow)">
-        <circle cx="75" cy="35" r="3"/>
-        <circle cx="120" cy="105" r="3"/>
-        <circle cx="35" cy="165" r="3"/>
-        <circle cx="180" cy="15" r="3"/>
-        <circle cx="260" cy="55" r="3"/>
-        <circle cx="370" cy="10" r="3"/>
-        <circle cx="350" cy="125" r="3"/>
-        <circle cx="110" cy="245" r="3"/>
-        <circle cx="200" cy="265" r="3"/>
-        <circle cx="320" cy="260" r="3"/>
+      <g fill="#70D6FF" filter="url(#glow)">
+        <circle cx="82" cy="45" r="3"/><circle cx="137" cy="105" r="2.8"/><circle cx="35" cy="184" r="3"/>
+        <circle cx="190" cy="18" r="2.8"/><circle cx="260" cy="55" r="3"/><circle cx="420" cy="24" r="3"/>
+        <circle cx="405" cy="112" r="3"/><circle cx="105" cy="292" r="3"/><circle cx="390" cy="300" r="3"/>
       </g>
-
-      <!-- Shield -->
-      <path d="M200 20 L305 62 V151 C305 226 260 285 200 315 C140 285 95 226 95 151 V62 L200 20Z"
-            fill="url(#shieldInside)"
-            stroke="url(#shield)"
-            stroke-width="5"
-            filter="url(#blueGlow)"/>
-
-      <path d="M200 39 L287 74 V150 C287 213 250 262 200 290 C150 262 113 213 113 150 V74 L200 39Z"
-            stroke="#83D9FF" stroke-opacity=".55" stroke-width="1.5"/>
-
-      <!-- Lock -->
-      <path d="M164 143 V119 C164 99 180 83 200 83 C220 83 236 99 236 119 V143"
-            stroke="#8DE0FF" stroke-width="13" stroke-linecap="round"
-            filter="url(#blueGlow)"/>
-
-      <rect x="145" y="137" width="110" height="100" rx="14"
-            fill="url(#lock)" stroke="#BCEBFF" stroke-width="3"/>
-
-      <rect x="157" y="149" width="86" height="76" rx="9"
-            stroke="#E2F7FF" stroke-opacity=".6" stroke-width="1.5"/>
-
-      <circle cx="200" cy="177" r="11" fill="#06345C"/>
-      <path d="M194 185 H206 L210 207 H190 L194 185Z" fill="#06345C"/>
+      <ellipse cx="250" cy="330" rx="118" ry="24" fill="#008FE8" opacity=".22" filter="url(#shadow)"/>
+      <!-- Shield outer body -->
+      <path d="M250 19 380 70V178C380 265 326 326 250 365 174 326 120 265 120 178V70L250 19Z"
+            fill="#061B31" stroke="url(#shieldOuter)" stroke-width="7" filter="url(#glow)"/>
+      <path d="M250 39 360 82V177C360 249 317 300 250 337 183 300 140 249 140 177V82L250 39Z"
+            fill="url(#shieldFace)" stroke="#8BDEFF" stroke-opacity=".8" stroke-width="2"/>
+      <path d="M250 39 360 82 250 132 140 82 250 39Z" fill="#5CCBFF" opacity=".12"/>
+      <path d="M140 82 250 132V337C183 300 140 249 140 177V82Z" fill="url(#shieldFacet)"/>
+      <path d="M250 132 360 82V177C360 249 317 300 250 337V132Z" fill="#03162C" opacity=".3"/>
+      <path d="M250 53 347 91V177C347 240 310 285 250 321" stroke="#C1F0FF" stroke-opacity=".34" stroke-width="2"/>
+      <!-- Lock shackle -->
+      <path d="M203 172V145C203 117 224 95 250 95 276 95 297 117 297 145V172"
+            stroke="#062A49" stroke-width="25" stroke-linecap="round"/>
+      <path d="M203 169V145C203 119 224 99 250 99 276 99 297 119 297 145V169"
+            stroke="url(#metal)" stroke-width="17" stroke-linecap="round" filter="url(#glow)"/>
+      <path d="M211 145C211 123 228 107 250 107" stroke="#F0FCFF" stroke-opacity=".85" stroke-width="4" stroke-linecap="round"/>
+      <!-- Lock body and bevel -->
+      <path d="M180 169H320C329 169 336 176 336 185V274C336 286 326 296 314 296H186C174 296 164 286 164 274V185C164 176 171 169 180 169Z"
+            fill="#032747" stroke="#9DE6FF" stroke-width="4"/>
+      <path d="M182 176H318C324 176 329 181 329 188V270C329 279 322 286 313 286H187C178 286 171 279 171 270V188C171 181 176 176 182 176Z"
+            fill="url(#metal)" />
+      <path d="M180 185Q180 181 186 181H314Q320 181 320 187V197H180V185Z" fill="#E5FAFF" opacity=".42"/>
+      <path d="M171 205H329V270C329 279 322 286 313 286H187C178 286 171 279 171 270V205Z" fill="url(#metalSide)" opacity=".34"/>
+      <path d="M181 188H319" stroke="#F3FDFF" stroke-opacity=".72" stroke-width="2"/>
+      <rect x="184" y="194" width="132" height="78" rx="8" stroke="#E5F8FF" stroke-opacity=".35" stroke-width="1.5"/>
+      <circle cx="250" cy="224" r="13" fill="#06345C" stroke="#C4F0FF" stroke-width="2"/>
+      <path d="M242 232H258L263 257H237L242 232Z" fill="#06345C"/>
+      <path d="M250 213V235" stroke="#BDEEFF" stroke-opacity=".65" stroke-width="2"/>
+      <!-- Small light accents -->
+      <path d="M132 116 132 153M368 116V153" stroke="#8DE0FF" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+      <circle cx="250" cy="19" r="4" fill="#D9F8FF" filter="url(#glow)"/>
     </svg>
   </div>
-
 </section>
-
-<!-- ROADMAP -->
 
 <section class="section" id="roadmap">
-
-  <div class="section-heading">
-    <span class="section-index">01</span>
-    <h2 class="section-title">PROJECT ROADMAP</h2>
-  </div>
-
-  <p class="section-desc">
-    13주 동안 단계별로 구축하는 Blue Team 프로젝트
-  </p>
-
+  <div class="section-heading"><span class="section-index">01</span><h2 class="section-title">PROJECT ROADMAP</h2></div>
+  <p class="section-desc">13주 동안 단계별로 구축하는 Blue Team 프로젝트</p>
   <div class="roadmap-shell">
     <div class="roadmap">
-
-      <div class="phase">
-        <span class="phase-number">PHASE 01</span>
-        <h3>준비</h3>
-        <p class="weeks">WEEK 01</p>
-        <p>실습 랩 구성<br>GitHub 저장소 준비</p>
-      </div>
-
-      <div class="phase-arrow">›</div>
-
-      <div class="phase web">
-        <span class="phase-number">PHASE 02</span>
-        <h3>공격 대상 웹앱</h3>
-        <p class="weeks">WEEK 02–04</p>
-        <p>Ubuntu 24.04 웹앱<br>의도한 취약점 구현<br>보안 점검</p>
-      </div>
-
-      <div class="phase-arrow">›</div>
-
-      <div class="phase siem">
-        <span class="phase-number">PHASE 03</span>
-        <h3>직접 만드는 SIEM</h3>
-        <p class="weeks">WEEK 05–08</p>
-        <p>로그 수집 에이전트<br>수집 서버 · 탐지 룰<br>보안 이벤트 대시보드</p>
-      </div>
-
-      <div class="phase-arrow">›</div>
-
-      <div class="phase ml">
-        <span class="phase-number">PHASE 04</span>
-        <h3>ML 이상 탐지</h3>
-        <p class="weeks">WEEK 09–10</p>
-        <p>데이터셋 · 모델 구축<br>SIEM 연동</p>
-      </div>
-
-      <div class="phase-arrow">›</div>
-
-      <div class="phase soar">
-        <span class="phase-number">PHASE 05</span>
-        <h3>직접 만드는 SOAR</h3>
-        <p class="weeks">WEEK 11–12</p>
-        <p>플레이북<br>자동 대응 · 케이스 관리</p>
-      </div>
-
-      <div class="phase-arrow">›</div>
-
-      <div class="phase">
-        <span class="phase-number">PHASE 06</span>
-        <h3>최종 완성</h3>
-        <p class="weeks">WEEK 13</p>
-        <p>검증 결과 정리<br>포트폴리오 공개</p>
-      </div>
-
+      <div class="phase"><span class="phase-number">PHASE 01</span><h3>준비</h3><p class="weeks">WEEK 01</p><p>실습 랩 구성<br>GitHub 저장소 준비</p></div>
+      <div class="phase web"><span class="phase-number">PHASE 02</span><h3>공격 대상 웹앱</h3><p class="weeks">WEEK 02–04</p><p>Ubuntu 24.04 웹앱<br>의도한 취약점 구현<br>보안 점검</p></div>
+      <div class="phase siem"><span class="phase-number">PHASE 03</span><h3>직접 만드는 SIEM</h3><p class="weeks">WEEK 05–08</p><p>로그 수집 에이전트<br>수집 서버 · 탐지 룰<br>보안 이벤트 대시보드</p></div>
+      <div class="phase ml"><span class="phase-number">PHASE 04</span><h3>ML 이상 탐지</h3><p class="weeks">WEEK 09–10</p><p>데이터셋 · 모델 구축<br>SIEM 연동</p></div>
+      <div class="phase soar"><span class="phase-number">PHASE 05</span><h3>직접 만드는 SOAR</h3><p class="weeks">WEEK 11–12</p><p>플레이북<br>자동 대응 · 케이스 관리</p></div>
+      <div class="phase"><span class="phase-number">PHASE 06</span><h3>최종 완성</h3><p class="weeks">WEEK 13</p><p>검증 결과 정리<br>포트폴리오 공개</p></div>
     </div>
-
     <div class="checkpoints">
-      <div class="checkpoint">
-        <strong>01 · 1차 점검</strong>
-        1/9(금)
-      </div>
-      <div class="checkpoint">
-        <strong>02 · 2차 점검</strong>
-        1/30(금)
-      </div>
-      <div class="checkpoint">
-        <strong>03 · 3차 점검</strong>
-        2/13(금)
-      </div>
-      <div class="checkpoint">
-        <strong>04 · 최종 점검</strong>
-        3/5(금)
-      </div>
+      <div class="checkpoint"><strong>01 · 1차 점검</strong>1/9(토)</div>
+      <div class="checkpoint"><strong>02 · 2차 점검</strong>1/30(토)</div>
+      <div class="checkpoint"><strong>03 · 3차 점검</strong>2/13(토)</div>
+      <div class="checkpoint"><strong>04 · 최종 점검</strong>3/5(금)</div>
     </div>
   </div>
-
 </section>
-
-<!-- WORKFLOW -->
 
 <section class="section" id="workflow">
-
-  <div class="section-heading">
-    <span class="section-index">02</span>
-    <h2 class="section-title">WEEKLY WORKFLOW</h2>
-  </div>
-
-  <p class="section-desc">
-    매주 과제 하나를 다음 순서로 진행합니다.
-  </p>
-
+  <div class="section-heading"><span class="section-index">02</span><h2 class="section-title">WEEKLY WORKFLOW</h2></div>
+  <p class="section-desc">매주 과제 하나를 다음 순서로 진행합니다.</p>
   <div class="workflow-panel">
     <div class="weekly">
-
-      <div class="step">
-        <span class="num">01</span>
-        <h3>과제 확인</h3>
-        <p>최소 완료 기준과 도전 목표를 읽고 이번 주 목표를 정합니다.</p>
-      </div>
-
-      <div class="step">
-        <span class="num">02</span>
-        <h3>방법 정하기</h3>
-        <p>사용할 언어와 도구를 선택하고 선택 이유를 기록합니다.</p>
-      </div>
-
-      <div class="step">
-        <span class="num">03</span>
-        <h3>직접 만들기</h3>
-        <p>코드를 작성하고 내가 설명할 수 있을 때까지 이해합니다.</p>
-      </div>
-
-      <div class="step">
-        <span class="num">04</span>
-        <h3>직접 검증</h3>
-        <p>실행·공격·테스트로 결과가 실제로 작동하는지 확인합니다.</p>
-      </div>
-
-      <div class="step">
-        <span class="num">05</span>
-        <h3>원인 분석</h3>
-        <p>오류 메시지와 공식 문서를 확인해 원인을 좁히고 해결합니다.</p>
-      </div>
-
-      <div class="step">
-        <span class="num">06</span>
-        <h3>문제 해결 로그</h3>
-        <p>오류 지점, 원인, 해결 과정을 기록합니다. 주 2건 이상.</p>
-      </div>
-
-      <div class="step">
-        <span class="num">07</span>
-        <h3>GitHub 업로드</h3>
-        <p>코드는 저장소에, 정리한 글은 포트폴리오에 올립니다.</p>
-      </div>
-
+      <div class="step"><span class="num">01</span><h3>과제 확인</h3><p>최소 완료 기준과 도전 목표를 읽고 이번 주 목표를 정합니다.</p></div>
+      <div class="step"><span class="num">02</span><h3>방법 정하기</h3><p>사용할 언어와 도구를 선택하고 선택 이유를 기록합니다.</p></div>
+      <div class="step"><span class="num">03</span><h3>직접 만들기</h3><p>코드를 작성하고 내가 설명할 수 있을 때까지 이해합니다.</p></div>
+      <div class="step"><span class="num">04</span><h3>직접 검증</h3><p>실행·공격·테스트로 결과가 실제로 작동하는지 확인합니다.</p></div>
+      <div class="step"><span class="num">05</span><h3>원인 분석</h3><p>오류 메시지와 공식 문서를 확인해 원인을 좁히고 해결합니다.</p></div>
+      <div class="step"><span class="num">06</span><h3>문제 해결 로그</h3><p>오류 지점, 원인, 해결 과정을 기록합니다. 주 2건 이상.</p></div>
+      <div class="step"><span class="num">07</span><h3>GitHub 업로드</h3><p>코드는 저장소에, 정리한 글은 포트폴리오에 올립니다.</p></div>
     </div>
-
-    <p class="repeat-note">
-      <span>04 → 05</span> 문제가 해결될 때까지 검증과 원인 분석을 반복합니다.
-    </p>
+    <div class="workflow-loop" aria-hidden="true"></div>
+    <p class="repeat-note"><span>04 → 05</span> 문제가 해결될 때까지 검증과 원인 분석을 반복합니다.</p>
   </div>
-
 </section>
-
-<!-- PROJECT COMPONENTS -->
 
 <section class="section">
-
-  <div class="section-heading">
-    <span class="section-index">03</span>
-    <h2 class="section-title">PROJECT COMPONENTS</h2>
-  </div>
-
-  <p class="section-desc">
-    프로젝트를 구성하는 핵심 기술과 결과물입니다.
-  </p>
-
+  <div class="section-heading"><span class="section-index">03</span><h2 class="section-title">PROJECT COMPONENTS</h2></div>
+  <p class="section-desc">프로젝트를 구성하는 핵심 기술과 결과물입니다.</p>
   <div class="grid">
-
-    <div class="card">
-      <span class="number">PHASE 01 · WEEK 1</span>
-      <h3>Lab Environment</h3>
-      <p>Ubuntu 24.04 실습 환경과 GitHub 저장소 구성</p>
-    </div>
-
-    <div class="card">
-      <span class="number">PHASE 02 · WEEK 2–4</span>
-      <h3>Vulnerable Web App</h3>
-      <p>격리된 실습 환경에 의도한 취약점을 가진 웹앱을 만들고 점검</p>
-    </div>
-
-    <div class="card siem-card">
-      <span class="number">PHASE 03 · WEEK 5–8</span>
-      <h3>SIEM</h3>
-      <p>로그 수집, 서버 처리, 탐지 규칙, 보안 이벤트 대시보드</p>
-    </div>
-
-    <div class="card ml-card">
-      <span class="number">PHASE 04 · WEEK 9–10</span>
-      <h3>ML Detection</h3>
-      <p>데이터 기반 이상 탐지 모델을 만들고 SIEM과 연동</p>
-    </div>
-
-    <div class="card soar-card">
-      <span class="number">PHASE 05 · WEEK 11–12</span>
-      <h3>SOAR</h3>
-      <p>플레이북 기반 자동 대응과 보안 케이스 관리</p>
-    </div>
-
-    <div class="card">
-      <span class="number">PHASE 06 · WEEK 13</span>
-      <h3>Final Portfolio</h3>
-      <p>전체 구현 과정, 검증 결과, 문제 해결 사례를 정리하고 공개</p>
-    </div>
-
+    <div class="card"><span class="number">PHASE 01 · WEEK 1</span><h3>Lab Environment</h3><p>Ubuntu 24.04 실습 환경과 GitHub 저장소 구성</p></div>
+    <div class="card"><span class="number">PHASE 02 · WEEK 2–4</span><h3>Vulnerable Web App</h3><p>격리된 실습 환경에 의도한 취약점을 가진 웹앱을 만들고 점검</p></div>
+    <div class="card siem-card"><span class="number">PHASE 03 · WEEK 5–8</span><h3>SIEM</h3><p>로그 수집, 서버 처리, 탐지 규칙, 보안 이벤트 대시보드</p></div>
+    <div class="card ml-card"><span class="number">PHASE 04 · WEEK 9–10</span><h3>ML Detection</h3><p>데이터 기반 이상 탐지 모델을 만들고 SIEM과 연동</p></div>
+    <div class="card soar-card"><span class="number">PHASE 05 · WEEK 11–12</span><h3>SOAR</h3><p>플레이북 기반 자동 대응과 보안 케이스 관리</p></div>
+    <div class="card"><span class="number">PHASE 06 · WEEK 13</span><h3>Final Portfolio</h3><p>전체 구현 과정, 검증 결과, 문제 해결 사례를 정리하고 공개</p></div>
   </div>
-
 </section>
 
-<!-- SECURITY RULES -->
-
 <section class="section" id="rules">
-
-  <div class="section-heading">
-    <span class="section-index">04</span>
-    <h2 class="section-title">SECURITY RULES</h2>
-  </div>
-
-  <p class="section-desc">
-    모든 실습은 아래 보안 규칙을 준수합니다.
-  </p>
-
+  <div class="section-heading"><span class="section-index">04</span><h2 class="section-title">SECURITY RULES</h2></div>
+  <p class="section-desc">모든 실습은 아래 보안 규칙을 준수합니다.</p>
   <div class="rules">
     <h3>반드시 지켜야 할 원칙</h3>
     <ul>
@@ -1159,99 +350,41 @@ footer p + p {
       <li>문제 해결 로그는 매주 최소 2건 이상 작성합니다.</li>
     </ul>
   </div>
-
-  <div class="warning">
-    <strong>SECURITY WARNING</strong><br>
-    취약점 테스트 및 공격 실습은 반드시 로컬 격리 환경에서만 수행합니다.
-    공개용 포트폴리오에는 민감정보가 제거된 설명과 증거만 사용합니다.
-  </div>
-
+  <div class="warning"><strong>SECURITY WARNING</strong><br>취약점 테스트 및 공격 실습은 반드시 로컬 격리 환경에서만 수행합니다. 공개용 포트폴리오에는 민감정보가 제거된 설명과 증거만 사용합니다.</div>
 </section>
-
-<!-- REPOSITORIES -->
 
 <section class="section" id="repository">
-
-  <div class="section-heading">
-    <span class="section-index">05</span>
-    <h2 class="section-title">GITHUB REPOSITORIES</h2>
-  </div>
-
-  <p class="section-desc">
-    실습 코드와 공개 포트폴리오를 분리하여 관리합니다.
-  </p>
-
+  <div class="section-heading"><span class="section-index">05</span><h2 class="section-title">GITHUB REPOSITORIES</h2></div>
+  <p class="section-desc">실습 코드와 공개 포트폴리오를 분리하여 관리합니다.</p>
   <div class="repository">
-
     <div class="repo-card">
-      <span class="repo-label">REPOSITORY 01 · PRIVATE</span>
-      <h3>Quest-code-gkausehlsek</h3>
-      <p>
-        실제 구현 코드, 웹앱, SIEM, ML 탐지,
-        SOAR 및 문제 해결 로그를 관리합니다.
-      </p>
-      <p><strong>Repository:</strong> Quest-code-gkausehlsek</p>
-      <p><strong>Directory:</strong> logs/</p>
-      <p>상태: 저장소 생성 완료</p>
-      <p>
-        <a href="https://github.com/gkausehlsek/Quest-code-gkausehlsek">
-          코드 저장소 보기 →
-        </a>
-      </p>
+      <span class="repo-label">REPOSITORY 01 · PRIVATE</span><h3>Quest-code-gkausehlsek</h3>
+      <p>실제 구현 코드, 웹앱, SIEM, ML 탐지, SOAR 및 문제 해결 로그를 관리합니다.</p>
+      <p><strong>Repository:</strong> Quest-code-gkausehlsek</p><p><strong>Directory:</strong> logs/</p><p>상태: 저장소 생성 완료</p>
+      <p><a href="https://github.com/gkausehlsek/Quest-code-gkausehlsek">코드 저장소 보기 →</a></p>
     </div>
-
     <div class="repo-card">
-      <span class="repo-label">REPOSITORY 02 · PUBLIC</span>
-      <h3>Portfolio Website</h3>
-      <p>
-        프로젝트 소개, 진행 일정, 기술,
-        검증 결과 및 공개 가능한 문제 해결 사례를 관리합니다.
-      </p>
-      <p><strong>Repository:</strong> gkausehlsek.github.io</p>
-      <p><strong>Hosting:</strong> GitHub Pages</p>
-      <p>
-        <a href="https://github.com/gkausehlsek">
-          GitHub 프로필 보기 →
-        </a>
-      </p>
-      <p>
-        <a href="https://gkausehlsek.github.io">
-          포트폴리오 웹사이트 보기 →
-        </a>
-      </p>
+      <span class="repo-label">REPOSITORY 02 · PUBLIC</span><h3>Portfolio Website</h3>
+      <p>프로젝트 소개, 진행 일정, 기술, 검증 결과 및 공개 가능한 문제 해결 사례를 관리합니다.</p>
+      <p><strong>Repository:</strong> gkausehlsek.github.io</p><p><strong>Hosting:</strong> GitHub Pages</p>
+      <p><a href="https://github.com/gkausehlsek">GitHub 프로필 보기 →</a></p>
+      <p><a href="https://gkausehlsek.github.io">포트폴리오 웹사이트 보기 →</a></p>
     </div>
-
   </div>
-
 </section>
-
-<!-- PHILOSOPHY -->
 
 <section class="section">
-
-  <div class="section-heading">
-    <span class="section-index">06</span>
-    <h2 class="section-title">PROJECT PHILOSOPHY</h2>
-  </div>
-
+  <div class="section-heading"><span class="section-index">06</span><h2 class="section-title">PROJECT PHILOSOPHY</h2></div>
   <div class="philosophy">
     <h3>결과보다, 직접 검증하고 해결한 과정이 중요합니다.</h3>
-    <p>
-      이 프로젝트의 목표는 코드를 빠르게 만드는 데 그치지 않습니다.
-      결과를 직접 검증하고, 잘못된 결과가 발생하면 원인을 분석하고,
-      공식 문서를 참고해 해결하는 과정을 통해 실제 보안 역량을 쌓는 것입니다.
-    </p>
+    <p>이 프로젝트의 목표는 코드를 빠르게 만드는 데 그치지 않습니다. 결과를 직접 검증하고, 잘못된 결과가 발생하면 원인을 분석하고, 공식 문서를 참고해 해결하는 과정을 통해 실제 보안 역량을 쌓는 것입니다.</p>
   </div>
-
 </section>
-
 </main>
-
 <footer>
   <p>BLUE TEAM QUEST · INFRA SECURITY</p>
   <p>2026.12.07 – 2027.03.05</p>
   <p>Learning · Building · Verifying · Securing</p>
 </footer>
-
 </body>
 </html>
