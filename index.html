@@ -52,8 +52,8 @@ a {
 /* HEADER */
 
 header {
-  background: rgba(13, 23, 40, .96);
-  border-bottom: 1px solid #26364b;
+  background: rgba(17, 17, 17, .97);
+  border-bottom: 1px solid #333333;
   position: sticky;
   top: 0;
   z-index: 10;
@@ -83,12 +83,12 @@ nav {
 
 nav a {
   font-size: 13px;
-  color: #a9b8cc;
+  color: #D1D5DB;
   transition: color .2s;
 }
 
 nav a:hover {
-  color: #38bdf8;
+  color: #FFFFFF;
 }
 
 /* HERO */
@@ -100,8 +100,8 @@ nav a:hover {
   padding: 85px 65px;
   border-radius: 22px;
   background:
-    radial-gradient(ellipse at 85% 15%, rgba(8,145,178,.23), transparent 38%),
-    linear-gradient(125deg, #0d1728 0%, #152943 60%, #102d49 100%);
+    radial-gradient(ellipse at 85% 15%, rgba(255,255,255,.09), transparent 38%),
+    linear-gradient(125deg, #111111 0%, #252525 60%, #3A3A3A 100%);
   color: white;
   box-shadow: 0 18px 45px rgba(15, 23, 42, .14);
 }
@@ -111,16 +111,16 @@ nav a:hover {
   position: absolute;
   width: 300px;
   height: 300px;
-  border: 1px solid rgba(125,211,252,.13);
+  border: 1px solid rgba(255,255,255,.12);
   border-radius: 50%;
   right: -90px;
   bottom: -190px;
-  box-shadow: 0 0 0 35px rgba(125,211,252,.035),
-              0 0 0 70px rgba(125,211,252,.025);
+  box-shadow: 0 0 0 35px rgba(255,255,255,.035),
+              0 0 0 70px rgba(255,255,255,.025);
 }
 
 .hero .tag {
-  color: #67e8f9;
+  color: #D1D5DB;
   font-size: 12px;
   font-weight: bold;
   letter-spacing: 3px;
@@ -134,7 +134,7 @@ nav a:hover {
 }
 
 .hero .subtitle {
-  color: #c2d0e2;
+  color: #D1D5DB;
   font-size: 17px;
 }
 
@@ -142,9 +142,9 @@ nav a:hover {
   display: inline-block;
   margin-top: 25px;
   padding: 7px 14px;
-  border: 1px solid #38536f;
+  border: 1px solid #6B7280;
   border-radius: 6px;
-  color: #dbeafe;
+  color: #E5E7EB;
   font-size: 13px;
 }
 
@@ -180,7 +180,7 @@ nav a:hover {
   border-radius: 11px;
   color: white;
   min-height: 155px;
-  background: #1e3a5f;
+  background: #374151;
   border: 1px solid rgba(255,255,255,.1);
   box-shadow: 0 5px 15px rgba(15,23,42,.07);
 }
@@ -192,44 +192,44 @@ nav a:hover {
 
 .phase p {
   font-size: 12px;
-  color: #dbeafe;
+  color: #E5E7EB;
 }
 
 .phase .weeks {
   font-size: 11px;
-  color: #7dd3fc;
+  color: #D1D5DB;
   margin-bottom: 12px;
   font-weight: bold;
 }
 
 .phase.prep {
   grid-column: span 1;
-  background: #334155;
+  background: #525252;
 }
 
 .phase.web {
   grid-column: span 3;
-  background: #1d4ed8;
+  background: #404040;
 }
 
 .phase.siem {
   grid-column: span 4;
-  background: #075985;
+  background: #262626;
 }
 
 .phase.ml {
   grid-column: span 2;
-  background: #334b75;
+  background: #4B5563;
 }
 
 .phase.soar {
   grid-column: span 2;
-  background: #155e75;
+  background: #374151;
 }
 
 .phase.complete {
   grid-column: span 1;
-  background: #172337;
+  background: #111111;
 }
 
 .checkpoints {
@@ -280,7 +280,7 @@ nav a:hover {
 .card h3 {
   font-size: 17px;
   margin: 9px 0;
-  color: #172b45;
+  color: #1F2937;
 }
 
 .card p {
@@ -314,14 +314,14 @@ nav a:hover {
 .step:nth-child(4),
 .step:nth-child(5),
 .step:nth-child(6) {
-  border-color: #60a5fa;
-  background: #f0f7ff;
+  border-color: #9CA3AF;
+  background: #F3F4F6;
 }
 
 .step .num {
   display: inline-grid;
   place-items: center;
-  background: #1d4ed8;
+  background: #374151;
   color: white;
   width: 30px;
   height: 30px;
@@ -334,7 +334,7 @@ nav a:hover {
 .step:nth-child(4) .num,
 .step:nth-child(5) .num,
 .step:nth-child(6) .num {
-  background: #0891b2;
+  background: #525252;
 }
 
 .step h3 {
@@ -349,7 +349,7 @@ nav a:hover {
 
 .repeat-note {
   text-align: center;
-  color: #0369a1;
+  color: #4B5563;
   font-size: 13px;
   margin-top: 18px;
 }
@@ -357,16 +357,16 @@ nav a:hover {
 /* SECURITY RULES */
 
 .rules {
-  background: linear-gradient(135deg, #101e32, #192c45);
+  background: linear-gradient(135deg, #171717, #303030);
   color: white;
-  border: 1px solid #263c58;
+  border: 1px solid #404040;
   border-radius: 15px;
   padding: 32px;
   box-shadow: 0 10px 25px rgba(15,23,42,.08);
 }
 
 .rules h3 {
-  color: #67e8f9;
+  color: #E5E7EB;
   margin-bottom: 16px;
   font-size: 18px;
 }
@@ -377,18 +377,18 @@ nav a:hover {
 
 .rules li {
   margin: 10px 0;
-  color: #d5e0ed;
+  color: #D1D5DB;
   font-size: 13px;
 }
 
 .warning {
-  background: #fff;
-  border: 1px solid #f0c98c;
-  border-left: 4px solid #d97706;
+  background: #F9FAFB;
+  border: 1px solid #9CA3AF;
+  border-left: 4px solid #4B5563;
   padding: 17px;
   border-radius: 7px;
   margin-top: 18px;
-  color: #854d0e;
+  color: #374151;
   font-size: 13px;
 }
 
@@ -427,12 +427,12 @@ nav a:hover {
 }
 
 .repo-card a {
-  color: var(--blue);
+  color: #374151;
   font-weight: bold;
 }
 
 .repo-card a:hover {
-  color: var(--cyan);
+  color: #111111;
   text-decoration: underline;
 }
 
@@ -443,9 +443,9 @@ footer {
   padding: 38px 15px;
   margin-top: 75px;
   background: var(--navy);
-  color: #a9b8cc;
+  color: #D1D5DB;
   font-size: 12px;
-  border-top: 1px solid #26364b;
+  border-top: 1px solid #333333;
 }
 
 footer p + p {
@@ -544,7 +544,7 @@ footer p + p {
 <main class="container">
 
 <section class="hero" id="about">
-  <p class="tag">AI · INFRA SECURITY · BLUE TEAM</p>
+  <p class="tag">INFRA SECURITY · BLUE TEAM</p>
   <h1>
     서비스를 만들고<br>
     직접 공격하고<br>
